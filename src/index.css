@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+:root[data-theme="system"] {
+  --bg: #1c1510;
+  --surface: #261d17;
+  --ink: #f3ece3;
+  --muted: #b7a89a;
+  --line: #3d3026;
+  --accent: #e0839f;
+  --accent-ink: #1a0b13;
+  --gold: #d9ad62;
+  --sky: #3a2d22;
+  --badge-bg: rgba(28, 21, 16, 0.88);
+  --badge-ink: #f3ece3;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
+  --green-bg: #1c2d21;
+  --green-btn: #294832;
+  --green-btn-hover: #34593e;
+  --green-border: #43704f;
+  --green-ink: #e3f5e7;
+  --blue-bg: #182636;
+  --blue-surface: #203247;
+  --blue-border: #355270;
+  --blue-ink: #e3effb;
+  --blue-btn: #243b55;
+  --blue-btn-hover: #2d4a6b;
+  --blue-primary: #4d93db;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #7a1f3d;
+  --accent-ink: #ffffff;
+  --gold: #b98a3e;
+  --sky: #f4f4f5;
+  --badge-bg: rgba(17, 17, 17, 0.86);
+  --badge-ink: #ffffff;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.1);
+  --green-bg: #eefaf0;
+  --green-btn: #d5f0da;
+  --green-btn-hover: #bfe6c7;
+  --green-border: #a5d4ae;
+  --green-ink: #163820;
+  --blue-bg: #f0f7fe;
+  --blue-surface: #ffffff;
+  --blue-border: #bfd9f0;
+  --blue-ink: #13314d;
+  --blue-btn: #dcebfa;
+  --blue-btn-hover: #c9e1f6;
+  --blue-primary: #1d5fa7;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #0a0a0c;
+  --ink: #ffffff;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #e0839f;
+  --accent-ink: #12040a;
+  --gold: #d9ad62;
+  --sky: #141418;
+  --badge-bg: rgba(0, 0, 0, 0.88);
+  --badge-ink: #ffffff;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.9);
+  --green-bg: #07130b;
+  --green-btn: #163320;
+  --green-btn-hover: #1e462c;
+  --green-border: #2c5c3b;
+  --green-ink: #e3f5e7;
+  --blue-bg: #070f17;
+  --blue-surface: #0d1a28;
+  --blue-border: #243b55;
+  --blue-ink: #e6f1fc;
+  --blue-btn: #15283d;
+  --blue-btn-hover: #1d3550;
+  --blue-primary: #4d93db;
+}
+
+html {
+  scroll-padding-top: 72px;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Bricolage Grotesque', 'Figtree', sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes cardLive {
+  0% { transform: scale(1.02) translate(0, 0); }
+  50% { transform: scale(1.08) translate(-1.1%, -0.8%); }
+  100% { transform: scale(1.04) translate(0.9%, -0.5%); }
+}
+
+@keyframes steamGlow {
+  0% { opacity: 0.35; transform: translateY(4px); }
+  100% { opacity: 0.85; transform: translateY(-6px); }
+}
+
+@keyframes chillGlint {
+  0% { background-position: 0% 0%; opacity: 0.35; }
+  50% { background-position: 100% 100%; opacity: 0.8; }
+  100% { background-position: 0% 0%; opacity: 0.35; }
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.11) translate(-1.4%, -0.9%); }
+}
+
+.dish-live-img {
+  animation: cardLive 9.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.dish-steam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 85%, rgba(255, 244, 224, 0.22), transparent 60%);
+  animation: steamGlow 3.2s ease-in-out infinite alternate;
+}
+
+.dish-chill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+  background-size: 220% 220%;
+  animation: chillGlint 4s ease-in-out infinite;
+}
+
+.reel-kenburns {
+  animation: kenburns 6s ease-out forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dish-live-img,
+  .dish-steam::after,
+  .dish-chill::after,
+  .reel-kenburns {
+    animation: none !important;
+  }
+}

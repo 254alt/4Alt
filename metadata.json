@@ -1,0 +1,8 @@
+{
+  "name": "4LT",
+  "description": "4LT – Altitude Kitchen Android 10+ and mobile ordering app with dark mode, live menu, GPS pin delivery, and WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
